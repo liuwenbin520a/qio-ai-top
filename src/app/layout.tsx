@@ -34,7 +34,7 @@ export const metadata: Metadata = {
       "专业AI工具导航站，收录ChatGPT、Midjourney、Claude、Kimi等顶级AI工具，包含详细评测、免费使用指南和副业变现教程。",
     images: [
       {
-        url: "/og-image.png",
+        url: `${BASE_URL}/og-image.png`,
         width: 1200,
         height: 630,
         alt: "QioAI - AI工具导航站",
@@ -48,10 +48,7 @@ export const metadata: Metadata = {
       "专业AI工具导航站，收录ChatGPT、Midjourney、Claude等顶级AI工具。",
     site: "@QioAI",
     creator: "@QioAI",
-    images: ["/og-image.png"],
-  },
-  alternates: {
-    canonical: BASE_URL,
+    images: [`${BASE_URL}/og-image.png`],
   },
   robots: {
     index: true,
@@ -65,7 +62,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "google-site-verification-code-placeholder", // 上线后填入
+    google: "google-site-verification-code-placeholder",
   },
 };
 
@@ -78,7 +75,11 @@ export default function RootLayout({
     <html lang="zh-CN">
       <head>
         <link rel="icon" href="/favicon.ico" />
-        {/* Google AdSense 需要这段 head 内联脚本 */}
+        <link rel="canonical" href={BASE_URL} />
+        <meta property="og:image" content={`${BASE_URL}/og-image.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:image" content={`${BASE_URL}/og-image.png`} />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX"
