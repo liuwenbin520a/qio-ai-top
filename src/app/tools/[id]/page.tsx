@@ -48,24 +48,36 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
-}) {
+}): Promise<Metadata> {
   const { id } = await params;
   const tool = getToolById(id);
 
   if (!tool) {
-    return {
-      title: "工具未找到",
-    };
+    return { title: "工具未找到" };
   }
 
+  const category = categories.find((c) => c.id === tool.category);
+
   return {
-    title: `${tool.name} - AI工具评测与使用教程`,
+    title: `${tool.name} - ${tool.description}`,
     description: tool.longDescription,
-    keywords: [tool.name, ...tool.tags, "AI工具", "评测", "教程"],
+    keywords: [tool.name, ...tool.tags, "AI工具", category?.name ?? "", "免费AI工具"],
+    authors: [{ name: "QioAI" }],
     openGraph: {
-      title: `${tool.name} - QIO AI评测`,
+      title: `${tool.name} - QioAI工具评测`,
       description: tool.description,
       type: "article",
+      url: `https://qio-ai.top/tools/${tool.id}`,
+      images: [{ url: "/og-image.png", alt: tool.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${tool.name} - QioAI`,
+      description: tool.description,
+      images: ["/og-image.png"],
+    },
+    alternates: {
+      canonical: `https://qio-ai.top/tools/${tool.id}`,
     },
   };
 }

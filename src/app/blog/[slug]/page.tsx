@@ -20,8 +20,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return { title: "文章未找到" };
   return {
-    title: `${post.title} - QioAI博客`,
+    title: post.title,
     description: post.excerpt,
+    keywords: post.tags,
+    authors: [{ name: post.author }],
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      url: `https://qio-ai.top/blog/${post.slug}`,
+      images: [{ url: post.coverImage || "/og-image.png", alt: post.title }],
+      publishedTime: post.date,
+      authors: [post.author],
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.coverImage || "/og-image.png"],
+    },
+    alternates: {
+      canonical: `https://qio-ai.top/blog/${post.slug}`,
+    },
   };
 }
 
